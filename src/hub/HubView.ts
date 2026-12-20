@@ -112,9 +112,9 @@ export class HubView {
         <span class="hub-kicker-dot"></span>
         <span>Collectible 3D Anthology · Edition I</span>
       </div>
-      <h1 class="hub-title">Atelier <em>Ten</em></h1>
+      <h1 class="hub-title">Atelier <em>Eleven</em></h1>
       <p class="hub-subtitle">
-        Ten handcrafted 3D worlds built around your wheelchair figurine — from autumn drift gardens to zero-gravity glasshouses.
+        Eleven handcrafted 3D worlds built around your wheelchair figurine — from autumn drift gardens and blocky voxel realms to zero-gravity glasshouses.
       </p>
     `;
 
@@ -130,7 +130,7 @@ export class HubView {
     orbitHint.innerHTML = `
       <span>Drag to orbit figurine</span>
       <span>·</span>
-      <span><kbd>1</kbd>–<kbd>0</kbd> quick launch</span>
+      <span><kbd>1</kbd>–<kbd>0</kbd>, <kbd>-</kbd> quick launch</span>
       <span>·</span>
       <span><kbd>Enter</kbd> play selected</span>
     `;
@@ -317,7 +317,11 @@ export class HubView {
       this.figurineReactionPulse = 0.75;
     }
     for (const [cardId, btn] of this.cardButtons) {
-      btn.classList.toggle('is-selected', cardId === id);
+      const selected = cardId === id;
+      btn.classList.toggle('is-selected', selected);
+      if (selected) {
+        btn.scrollIntoView({ block: 'nearest' });
+      }
     }
     this.renderPlaque();
   }

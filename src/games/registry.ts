@@ -152,6 +152,24 @@ export const GAME_CATALOG: readonly GameMeta[] = [
     ],
     objective: 'Pilot your zero-gravity chair among floating bioluminescent orchids and return samples to the airlock pod.',
   },
+  {
+    id: 'blockcraft-overworld',
+    number: 11,
+    title: 'Blockcraft Overworld',
+    subtitle: 'Voxel Mining & Portal Quest',
+    genre: 'Voxel Adventure',
+    style: 'Voxel Overworld',
+    accentColor: '#56A64B',
+    controls: [
+      { keys: 'WASD / Arrows', action: 'Drive & Auto-Step Terrain' },
+      { keys: 'Space / Shift', action: 'Piston Jump / Redstone Dash' },
+      { keys: 'L-Click / F', action: 'Mine Block / Swing Pickaxe' },
+      { keys: 'R-Click / E', action: 'Place Block / Interact' },
+      { keys: '1–8 / C / T', action: 'Hotbar · Craft · Day/Night' },
+    ],
+    objective:
+      'Explore a living voxel Overworld, mine ores to forge a Diamond Pickaxe, build bridges & shelters, fend off Creepers, and ignite the Obsidian Portal.',
+  },
 ];
 
 // Automatic Vite module discovery so each game author simply creates `src/games/g0X-<id>/index.ts`

@@ -10,7 +10,8 @@ export type GameId =
   | 'synthwave-overdrive'
   | 'living-library'
   | 'glacier-slalom'
-  | 'orbital-greenhouse';
+  | 'orbital-greenhouse'
+  | 'blockcraft-overworld';
 
 export interface ControlHint {
   keys: string;
@@ -51,6 +52,8 @@ export interface HudResult {
   isNewBest?: boolean;
   victory?: boolean;
   stats?: HudStat[];
+  continueLabel?: string;
+  onContinue?: () => void;
   onRestart?: () => void;
 }
 

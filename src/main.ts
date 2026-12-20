@@ -75,11 +75,16 @@ class AtelierApp {
       return;
     }
 
-    // Hub number shortcuts: 1..9 -> games 1..9, 0 -> game 10
+    // Hub number shortcuts: 1..9 -> games 1..9, 0 -> game 10, - -> game 11
     if (this.activeHub && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      let idx = -1;
       if (e.code.startsWith('Digit')) {
         const digit = Number(e.code.slice(5));
-        const idx = digit === 0 ? 9 : digit - 1;
+        idx = digit === 0 ? 9 : digit - 1;
+      } else if (e.code === 'Minus') {
+        idx = 10;
+      }
+      if (idx >= 0) {
         const meta = GAME_CATALOG[idx];
         if (meta) {
           e.preventDefault();

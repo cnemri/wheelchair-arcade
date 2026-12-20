@@ -25,6 +25,7 @@ export class GameHud {
 
   private controlsOpen = true;
   private currentResultRestart: (() => void) | null = null;
+  private currentResultContinue: (() => void) | null = null;
   private disposed = false;
 
   constructor(parent: HTMLElement, meta: GameMeta, audio: AudioEngine, callbacks: HudCallbacks) {
@@ -184,7 +185,9 @@ export class GameHud {
       if (!btn) return;
       this.audio.playClick();
       const action = btn.dataset.action;
-      if (action === 'restart') {
+      if (action === 'continue') {
+        this.currentResultContinue?.();
+      } else if (action === 'restart') {
         if (this.currentResultRestart) {
           this.currentResultRestart();
         } else {
@@ -263,6 +266,7 @@ export class GameHud {
       if (state.result) {
         const r = state.result;
         this.currentResultRestart = r.onRestart ?? null;
+        this.currentResultContinue = r.onContinue ?? null;
         const statsHtml = (r.stats ?? [])
           .map(
             (s) => `
@@ -286,7 +290,8 @@ export class GameHud {
             </div>
             ${statsHtml ? `<div class="hud-result-stats">${statsHtml}</div>` : ''}
             <div class="hud-modal-actions">
-              <button type="button" class="btn-primary" data-action="restart">Play Again</button>
+              ${r.onContinue ? `<button type="button" class="btn-primary" data-action="continue">${escapeHtml(r.continueLabel ?? 'Continue')}</button>` : ''}
+              <button type="button" class="${r.onContinue ? 'btn-secondary' : 'btn-primary'}" data-action="restart">Play Again</button>
               <button type="button" class="btn-ghost" data-action="hub">Return to Gallery</button>
             </div>
           </div>
@@ -294,6 +299,7 @@ export class GameHud {
         this.resultOverlay.classList.remove('is-hidden');
       } else {
         this.currentResultRestart = null;
+        this.currentResultContinue = null;
         this.resultOverlay.classList.add('is-hidden');
       }
     }

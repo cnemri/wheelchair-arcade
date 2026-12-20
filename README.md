@@ -1,8 +1,8 @@
-# Atelier Ten — Wheelchair Arcade
+# Atelier Eleven — Wheelchair Arcade
 
-Ten distinct, playable 3D browser games starring a custom 32-joint rigged 3D wheelchair figurine, hosted inside an interactive 3D botanical conservatory hub. Built with Three.js, TypeScript, Vite, procedural foliage/grass/PBR materials, custom GLSL skies & water, and procedural Web Audio.
+Eleven distinct, playable 3D browser games starring a custom 32-joint rigged 3D wheelchair figurine, hosted inside an interactive 3D botanical conservatory hub. Built with Three.js, TypeScript, Vite, procedural foliage/grass/PBR materials, custom GLSL skies & water, chunked voxel worlds, and procedural Web Audio.
 
-## The 10 Games
+## The 11 Games
 
 1. **Botanical Drift** — Kyoto autumn touge drift racer beneath maple forests, bamboo groves, and vermilion Torii gates.
 2. **Meadow Shepherd** — Sunlit pastoral herding sandbox with 10,000+ wheelchair-parting grass blades, gnarled oaks, and wooly sheep.
@@ -14,6 +14,7 @@ Ten distinct, playable 3D browser games starring a custom 32-joint rigged 3D whe
 8. **The Living Library: Arcane Survivor** — Victorian botanical glasshouse top-down action roguelite.
 9. **Glacier Slalom & Curling** — Nordic alpine ice-drift slalom flowing into an Olympic curling house arena.
 10. **Orbital Greenhouse** — Solarpunk zero-G biodome spatial puzzle with 90-degree wall gravity flips and solar laser mirrors.
+11. **Blockcraft Overworld** — Chunked 3D voxel Overworld adventure with 16×16 pixel-art blocks, smooth ambient occlusion, pickaxe mining & crafting, Slime bounce pads, TNT craters, blocky mobs, day/night cycle, and an Obsidian Nether Portal quest.
 
 ## Quick Start
 
@@ -22,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Press keys `1`–`9`, `0` from the Hub to quick-launch any exhibition, `P` to pause, and `ESC` to return to the Hub. Direct deep links are supported via `#game=<id>`.
+Press keys `1`–`9`, `0`, `-` from the Hub to quick-launch any exhibition, `P` to pause, and `ESC` to return to the Hub. Direct deep links are supported via `#game=<id>`.
 
 ## Production Build
 
