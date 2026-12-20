@@ -1,0 +1,4 @@
+# Keep Blender master source files in GitHub only — do not upload to Vercel
+blender/
+*.blend
+*.blend1

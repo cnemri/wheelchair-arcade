@@ -4,14 +4,15 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { SHARED_RESOURCE_FLAG } from './sceneHost';
 import type { FigurineMotionState, FigurineRig, FigurineRigOptions } from './types';
 
-const MODEL_URL = '/models/me_3d_game_ready.glb';
+// The host caches GLBs as immutable for one year. Version this URL with the export.
+const MODEL_URL = '/models/me_3d_game_ready.glb?v=92883d28';
 
 // Exact verified metrics from GLB inspection:
-// Raw BBox: min [-0.34024, 0.0, -0.47668], max [+0.34024, 1.26928, +0.44741]
+// Raw BBox: min [-0.34024, 0.0, -0.47668], max [+0.34024, 1.26928, +0.44827]
 // Front = +Z, Up = +Y, Character Left = +X, Right (joystick) = -X.
 const RAW_WIDTH = 0.68048;
 const RAW_HEIGHT = 1.26928;
-const RAW_DEPTH = 0.92409;
+const RAW_DEPTH = 0.92495;
 const RAW_REAR_WHEEL_RADIUS = 0.159;
 const RAW_CASTER_WHEEL_RADIUS = 0.087;
 const RAW_ANTITIP_WHEEL_RADIUS = 0.03;
